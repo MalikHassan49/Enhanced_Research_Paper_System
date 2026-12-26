@@ -1,2 +1,12 @@
 .env
 node_modules/
+
+# Environment files
+.env
+New_Backend/.env
+
+# Node modules
+New_Backend/node_modules/
+
+# Logs
+*.log

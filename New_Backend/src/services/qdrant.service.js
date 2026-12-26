@@ -82,30 +82,24 @@ export const searchPaperChunks = async (
         questionEmbedding.length
     );
 
-    // const results = await qdrantClient.query(
-    //     COLLECTION_NAME,
-    //     {
-    //         query: questionEmbedding,
-    //         limit,
-    //         with_payload: true,
-    //         filter: {
-    //             must: [
-    //                 {
-    //                     key: "paperId",
-    //                     match: {
-    //                         value: paperId
-    //                     }
-    //                 }
-    //             ]
-    //         }
-    //     }
-    // );
-
     const results = await qdrantClient.query(
         COLLECTION_NAME,
         {
             query: questionEmbedding,
+
+            filter: {
+                must: [
+                    {
+                        key: "paperId",
+                        match: {
+                            value: paperId
+                        }
+                    }
+                ]
+            },
+
             limit,
+
             with_payload: true
         }
     );
@@ -115,6 +109,31 @@ export const searchPaperChunks = async (
     console.log("Qdrant results:", results);
 
     return results.points;
+}
+
+export const ensurePaperIdIndex = async () => {
+
+    const collectionInfo = await qdrantClient.getCollection(COLLECTION_NAME);
+
+    const indexes = collectionInfo.payload_schema ?? {};
+    console.log("Indexes: ", indexes);
+
+    const paperIdIndex = indexes.paperId;
+
+    if (paperIdIndex) {
+        console.log("paperId index already exists. Skipping creation.");
+        return;
+    }
+
+    await qdrantClient.createPayloadIndex(
+        COLLECTION_NAME,
+        {
+            field_name: "paperId",
+            field_schema: "keyword",
+            wait: true
+        }
+    );
+    console.log("paperId keyword index created successfully.");
 }
 
 export default qdrantClient;

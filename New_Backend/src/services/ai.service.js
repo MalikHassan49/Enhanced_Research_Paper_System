@@ -193,97 +193,97 @@ ${text}
 
 // GENERATE RAG ANSWER
 
-export const generateRagAnswer = async (
-    question,
-    context
-) => {
+// export const generateRagAnswer = async (
+//     question,
+//     context
+// ) => {
 
-    if (!question || typeof question !== "string") {
+//     if (!question || typeof question !== "string") {
 
-        throw new Error(
-            "Question is required for RAG answer"
-        );
-    }
+//         throw new Error(
+//             "Question is required for RAG answer"
+//         );
+//     }
 
-    if (!context || typeof context !== "string") {
+//     if (!context || typeof context !== "string") {
 
-        throw new Error(
-            "Context is required for RAG answer"
-        );
-    }
+//         throw new Error(
+//             "Context is required for RAG answer"
+//         );
+//     }
 
-    const prompt = `
-You are an academic research paper assistant.
+//     const prompt = `
+// You are an academic research paper assistant.
 
-Your task is to answer the user's question using ONLY the provided context.
+// Your task is to answer the user's question using ONLY the provided context.
 
-STRICT RULES:
+// STRICT RULES:
 
-1. Use only information present in the provided context.
+// 1. Use only information present in the provided context.
 
-2. Do not use outside knowledge.
+// 2. Do not use outside knowledge.
 
-3. Do not invent, assume, or guess information.
+// 3. Do not invent, assume, or guess information.
 
-4. If the answer cannot be found in the context, respond exactly:
+// 4. If the answer cannot be found in the context, respond exactly:
 
-"I could not find the answer in this paper."
+// "I could not find the answer in this paper."
 
-5. Give a direct and concise answer.
+// 5. Give a direct and concise answer.
 
-6. Use simple and professional language.
+// 6. Use simple and professional language.
 
-7. Do not use Markdown.
+// 7. Do not use Markdown.
 
-8. Do not use:
-   - **bold**
-   - *italic*
-   - # headings
-   - bullet symbols
-   - Markdown code blocks
+// 8. Do not use:
+//    - **bold**
+//    - *italic*
+//    - # headings
+//    - bullet symbols
+//    - Markdown code blocks
 
-9. If multiple points are necessary, use numbered points.
+// 9. If multiple points are necessary, use numbered points.
 
-10. Do not repeat the user's question.
+// 10. Do not repeat the user's question.
 
-11. Do not mention the provided context in your answer.
+// 11. Do not mention the provided context in your answer.
 
-12. Do not add information that is not supported by the context.
+// 12. Do not add information that is not supported by the context.
 
-Context:
+// Context:
 
-${context}
+// ${context}
 
-Question:
+// Question:
 
-${question}
+// ${question}
 
-Answer:
-`;
+// Answer:
+// `;
 
-    try {
+//     try {
 
-        const answer =
-            await generateWithRetry(prompt);
+//         const answer =
+//             await generateWithRetry(prompt);
 
-        // Clean Gemini response
-        const cleanAnswer =
-            cleanGeminiResponse(answer);
+//         // Clean Gemini response
+//         const cleanAnswer =
+//             cleanGeminiResponse(answer);
 
-        console.log(
-            "RAG Answer:",
-            cleanAnswer
-        );
+//         console.log(
+//             "RAG Answer:",
+//             cleanAnswer
+//         );
 
-        return cleanAnswer;
+//         return cleanAnswer;
 
-    } catch (error) {
+//     } catch (error) {
 
-        console.error(
-            "Gemini RAG Error:",
-            error
-        );
+//         console.error(
+//             "Gemini RAG Error:",
+//             error
+//         );
 
-        throw error;
-    }
-};
+//         throw error;
+//     }
+// };

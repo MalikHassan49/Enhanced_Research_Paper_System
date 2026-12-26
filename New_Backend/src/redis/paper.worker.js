@@ -7,13 +7,15 @@ import { chunkText } from "../services/chunking.service.js";
 import connectDB from "../db/db.js";
 import { createServer } from "node:http";
 import { generateEmbeddings } from "../services/embeding.service.js";
-import { createPaperCollection, upsertPaperChunks } from "../services/qdrant.service.js";
+import { createPaperCollection, ensurePaperIdIndex, upsertPaperChunks } from "../services/qdrant.service.js";
 
 dns.setServers(["8.8.8.8"]);
 
 await connectDB();
 
 await createPaperCollection();
+
+await ensurePaperIdIndex();
 
 const paperWorker = new Worker(
     "paper-processing",
@@ -76,7 +78,7 @@ paperWorker.on("failed", (job, error) => {
 });
 
 // HTTP health server for Render
-const PORT = process.env.PORT || 10000;
+const WORKER_PORT = process.env.WORKER_PORT || 10000;
 
 const server = createServer((req, res) => {
     if (req.url === "/" && req.method === "GET") {
@@ -105,8 +107,8 @@ const server = createServer((req, res) => {
     );
 });
 
-server.listen(PORT, "0.0.0.0", () => {
+server.listen(WORKER_PORT, "0.0.0.0", () => {
     console.log(
-        `Worker health server running on port ${PORT}`
+        `Worker health server running on port ${WORKER_PORT}`
     );
 });

@@ -1,0 +1,32 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Git files
+.git/
+.gitignore
+
+# Logs
+*.log
+logs/
+
+# Testing and coverage
+coverage/
+
+# Temporary files
+tmp/
+temp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Documentation
+README.md
