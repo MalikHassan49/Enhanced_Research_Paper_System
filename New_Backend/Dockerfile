@@ -11,9 +11,9 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 
-# ==================================
+# =================================
 # Stage 2: Production Runtime
-# ==================================
+# =================================
 FROM node:22-alpine AS runner
 
 ENV NODE_ENV=production
