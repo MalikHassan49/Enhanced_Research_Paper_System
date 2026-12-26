@@ -89,4 +89,4 @@ jobs:
             --query "StandardOutputContent" \
             --output text
 
-          echo "Deployment completed successfully!"
+          echo "Deployment complete successfully!"
