@@ -40,7 +40,7 @@ jobs:
 
       # Step 2: Deploy the application through AWS SSM.
       - name: Deploy Application through SSM
-        shell: 'C:\PROGRA~1\Git\bin\bash.exe --noprofile --norc -e -o pipefail {0}''
+        shell: 'C:\PROGRA~1\Git\bin\bash.exe --noprofile --norc -e -o pipefail {0}'
         env:
           INSTANCE_ID: i-01ac04e095800288a
           IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
