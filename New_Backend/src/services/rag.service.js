@@ -1,6 +1,6 @@
 import { generateEmbedding } from "./embeding.service.js";
 import { searchPaperChunks } from "./qdrant.service.js";
-import { generateLLMAnswer } from "./llm/llm.gateway.js";
+import { generateGeminiAnswer } from "./llm/gemini.provider.js";
 
 export const generatePaperAnswer = async (
     question,
@@ -29,7 +29,7 @@ export const generatePaperAnswer = async (
 
     console.log("Context created");
 
-    const answer = await generateLLMAnswer(
+    const answer = await generateGeminiAnswer(
         question,
         context
     );
