@@ -46,6 +46,13 @@ jobs:
           IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
 
         run: |
+
+          # Add AWS CLI directory to Git Bash PATH.
+          export PATH="/c/Program Files/Amazon/AWSCLIV2:$PATH"
+
+          # Verify AWS CLI.
+          aws --version
+          
           # Stop if a command fails.
           set -e
 
